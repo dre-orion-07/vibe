@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Gallery</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --bg:#f4f4f4;
+      --card:#ffffff;
+      --text:#111111;
+      --accent:#c27b36;
+      --shadow:rgba(0,0,0,0.12);
+    }
+
+    body.dark{
+      --bg:#121212;
+      --card:#1f1f1f;
+      --text:#f5f5f5;
+      --shadow:rgba(255,255,255,0.08);
+    }
+
+    body{
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:0.4s ease;
+      min-height:100vh;
+      padding:40px 20px;
+    }
+
+    /* ================= HEADER ================= */
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:50px;
+    }
+
+    header h1{
+      font-size:2rem;
+    }
+
+    .toggle-btn{
+      border:none;
+      padding:12px 20px;
+      border-radius:30px;
+      cursor:pointer;
+      background:var(--accent);
+      color:#fff;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .toggle-btn:hover{
+      transform:scale(1.05);
+    }
+
+    /* ================= GALLERY ================= */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* ================= CARD ================= */
+
+    .card{
+      background:var(--card);
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 25px var(--shadow);
+      transform:translateY(40px);
+      opacity:0;
+      transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        opacity 1s ease;
+    }
+
+    .card.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.02);
+      box-shadow:0 20px 35px var(--shadow);
+    }
+
+    .card img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+      display:block;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card-content h2{
+      margin-bottom:10px;
+      font-size:1.4rem;
+    }
+
+    .card-content p{
+      font-size:0.95rem;
+      line-height:1.6;
+      margin-bottom:20px;
+    }
+
+    .price{
+      font-size:1.3rem;
+      font-weight:bold;
+      color:var(--accent);
+      margin-bottom:15px;
+    }
+
+    .btn{
+      display:inline-block;
+      text-decoration:none;
+      background:var(--accent);
+      color:#fff;
+      padding:12px 18px;
+      border-radius:10px;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      opacity:0.85;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:768px){
+      header{
+        flex-direction:column;
+        gap:20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+
+  <header>
+    <h1>Product Gallery</h1>
+
+    <button class="toggle-btn" id="themeToggle">
+      Dark Mode
+    </button>
+  </header>
+
+  <!-- ================= PRODUCT GALLERY ================= -->
+
+  <main class="gallery">
+
+    <!-- CARD 1 -->
+    <article class="card">
+      <!-- Replace image here -->
+      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200&auto=format&fit=crop" alt="Bread">
+
+      <div class="card-content">
+        <h2>Classic Bread</h2>
+
+        <p>
+          Soft and freshly baked bread perfect for breakfast and sandwiches.
+        </p>
+
+        <div class="price">₦3,500</div>
+
+        <a href="#" class="btn">Buy Now</a>
+      </div>
+    </article>
+
+    <!-- CARD 2 -->
+    <article class="card">
+      <!-- Replace image here -->
+      <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?q=80&w=1200&auto=format&fit=crop" alt="Cake">
+
+      <div class="card-content">
+        <h2>Chocolate Cake</h2>
+
+        <p>
+          Rich chocolate flavor with smooth frosting and premium ingredients.
+        </p>
+
+        <div class="price">₦8,000</div>
+
+        <a href="#" class="btn">Buy Now</a>
+      </div>
+    </article>
+
+    <!-- CARD 3 -->
+    <article class="card">
+      <!-- Replace image here -->
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop" alt="Pastry">
+
+      <div class="card-content">
+        <h2>Butter Pastry</h2>
+
+        <p>
+          Crispy layered pastry baked with creamy butter for a perfect snack.
+        </p>
+
+        <div class="price">₦2,500</div>
+
+        <a href="#" class="btn">Buy Now</a>
+      </div>
+    </article>
+
+  </main>
+
+  <script>
+    // ================= THEME TOGGLE =================
+
+    const toggleBtn = document.getElementById("themeToggle");
+
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+
+      if(document.body.classList.contains("dark")){
+        toggleBtn.textContent = "Light Mode";
+      } else {
+        toggleBtn.textContent = "Dark Mode";
+      }
+    });
+
+    // ================= FADE-IN ANIMATION =================
+
+    const cards = document.querySelectorAll(".card");
+
+    window.addEventListener("load", () => {
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add("show");
+        }, index * 300);
+      });
+    });
+  </script>
+
+</body>
+</html>
